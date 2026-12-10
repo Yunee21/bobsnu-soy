@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>맞춤 두유 추천 · BOBSNU × 과천 푸드테크 연구지원센터</title>
+<meta property="og:title" content="나에게 맞는 두유 찾기">
+<meta property="og:description" content="질문 6개로 밥스누 약콩두유 5종 중 나에게 맞는 두유를 추천해 드려요.">
+<meta name="theme-color" content="#161e4a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #161e4a; --bg2: #0e1433; --panel: #222d70; --panel-hi: #2f3d8f; --line: #3d4ea6;
+  --fg: #ffffff; --sub: #aeb9e2; --accent: #5fc9f3; --accent-2: #9be3ff; --accent-ink: #0d1c45; --hot: #ffcf5c;
+  --font: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5;
+  background: radial-gradient(90% 50% at 85% -10%, rgba(95,201,243,.18), transparent 60%), linear-gradient(180deg, var(--bg), var(--bg2)) fixed, var(--bg);
+  -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; min-height: 100dvh;
+}
+.app { flex: 1 0 auto; width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 18px max(16px, env(safe-area-inset-left)); }
+header { display: flex; align-items: center; gap: 10px; }
+header img { width: 34px; height: 34px; flex: none; }
+.brand { display: flex; flex-direction: column; min-width: 0; }
+.brand b { font-size: 13px; letter-spacing: -.03em; white-space: nowrap; }
+.brand span { font-size: 12px; color: var(--accent); }
+.steps { display: flex; gap: 3px; margin-left: auto; }
+.steps i { width: 7px; height: 5px; border-radius: 3px; background: var(--panel-hi); display: block; }
+.steps i.on { background: var(--accent); }
+main { display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { align-self: flex-start; background: rgba(95,201,243,.14); color: var(--accent-2); font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(95,201,243,.35); }
+h1 { margin: 0; font-size: clamp(26px, 7.5vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
+h1 em { font-style: normal; color: var(--accent); }
+.lead { margin: 0; color: var(--sub); font-size: 16px; }
+.field { font: inherit; font-size: 18px; color: var(--fg); background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; width: 100%; }
+.field::placeholder { color: var(--sub); }
+.btn { font: inherit; font-weight: 800; font-size: 20px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 16px 24px; width: 100%; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--sub); border: 2px solid var(--panel-hi); font-size: 16px; padding: 12px; }
+.start { display: flex; flex-direction: column; gap: 10px; }
+.note { font-size: 13px; color: var(--sub); margin: 0; }
+.allergy { display: flex; gap: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(254,158,27,.55); background: rgba(254,158,27,.12); font-size: 14px; }
+.allergy b { color: #FE9E1B; }
+.lineup { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.mini { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mini span { font-size: 11px; color: var(--sub); text-align: center; line-height: 1.25; }
+.photo { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 12px; padding: 5%; }
+.about { border-radius: 14px; padding: 12px 14px; background: rgba(95,201,243,.1); border: 1px dashed var(--accent); font-size: 14px; color: var(--fg); }
+.about b { color: var(--accent-2); }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { font: inherit; color: var(--fg); text-align: left; background: var(--panel); border: 2px solid transparent; border-radius: 16px; padding: 14px 16px; min-height: 68px; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.opt:active { background: var(--panel-hi); border-color: var(--accent); }
+.opt .ic { font-size: 26px; width: 34px; text-align: center; flex: none; }
+.opt .tx { display: flex; flex-direction: column; gap: 2px; }
+.opt .tx b { font-size: 18px; }
+.opt .tx small { color: var(--sub); font-size: 13px; }
+.back { font: inherit; background: none; border: 0; color: var(--sub); font-size: 15px; cursor: pointer; padding: 6px 0; align-self: flex-start; }
+.ring { position: relative; width: 180px; aspect-ratio: 1; align-self: center; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; font-weight: 700; }
+.checks { display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.checks li { display: flex; gap: 10px; align-items: center; font-size: 16px; color: var(--sub); opacity: .35; transition: opacity .3s; }
+.checks li.done { opacity: 1; color: var(--fg); }
+.checks li .tick { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; flex: none; }
+.checks li.done .tick { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.bean { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--panel-hi); }
+.face { flex: none; width: 64px; height: 54px; border-radius: 50%; position: relative; box-shadow: inset -5px -7px 0 rgba(0,0,0,.08); }
+.face i { position: absolute; display: block; }
+.bean .en { font-size: 12px; letter-spacing: .08em; opacity: .7; }
+.bean .ko { font-size: clamp(24px, 7vw, 32px); font-weight: 800; line-height: 1.15; }
+.bean .line { font-size: 14px; opacity: .9; margin-top: 2px; }
+.todo { font-size: 14px; }
+.todo b { color: var(--accent); }
+.hero { background: linear-gradient(180deg, var(--panel-hi), var(--panel)); border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.hero .photo { width: 58%; max-width: 220px; }
+.match b { font-size: 38px; line-height: 1; color: var(--hot); display: block; }
+.match span { font-size: 12px; color: var(--sub); }
+.pname { font-size: 22px; font-weight: 800; line-height: 1.25; }
+.ptag { font-size: 14px; color: var(--accent-2); }
+.nut { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+.nut div { background: rgba(14,20,51,.55); border-radius: 12px; padding: 8px 6px; display: flex; flex-direction: column; }
+.nut b { font-size: 18px; }
+.nut span { font-size: 12px; color: var(--sub); }
+.src { font-size: 11px; color: var(--sub); }
+.card { background: rgba(34,45,112,.75); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 13px; color: var(--accent-2); letter-spacing: .04em; }
+.why { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.why li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 15px; }
+.why li i { font-style: normal; width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.why li b { color: var(--accent-2); }
+.rank { display: flex; flex-wrap: wrap; gap: 6px; }
+.rank span { font-size: 13px; background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; color: var(--sub); }
+.rank span.top { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.handoff { background: var(--hot); color: #3a2a00; border-radius: 16px; padding: 14px 16px; font-size: 16px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+.snu { flex: none; background: #fff; border-top: 3px solid var(--accent); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: center; }
+.snu img { width: min(320px, 90%); height: auto; display: block; }
+footer .note { text-align: center; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <img src="img/logo.png" alt="">
+    <div class="brand"><b>BOBSNU × 과천 푸드테크 연구지원센터</b><span>STEP 2 · 맞춤 두유 추천</span></div>
+    <div class="steps" id="steps" aria-hidden="true"></div>
+  </header>
+  <main id="screen" aria-live="polite"></main>
+  <footer><p class="note">건강 정보를 바탕으로 한 체험용 추천입니다. 질환이 있거나 치료 중이면 전문가와 상담하세요.</p></footer>
+</div>
+<div class="snu"><img src="img/snu.png" alt="운영기관 서울대학교 식품바이오융합연구소 푸드테크센터"></div>
+
+<script>
+/* Google Apps Script web app URL that appends one row per result to the sheet */
+const SHEET_URL = "";
+
+const PRODUCTS = {
+  light:   { name: "포스트바이오틱스 약콩100", tag: "프리바이오틱스 · 포스트바이오틱스를 더한 약콩두유", need: "gut",
+             nut: [["프락토올리고당", "4.5%"], ["약콩유산균발효물", "함유"], ["식이섬유", "2g"], ["열량", "90kcal"]],
+             fact: "약콩 원액에 프락토올리고당(프리바이오틱스)과 약콩유산균발효물(포스트바이오틱스)을 더했어요." },
+  calcium: { name: "고칼슘 칼마디 약콩100", tag: "칼슘 · 마그네슘 · 비타민D 배합", need: "calcium",
+             nut: [["칼슘", "210mg"], ["비타민D", "3μg"], ["마그네슘", "15mg"], ["당류", "1g 미만"]],
+             fact: "1팩에 칼슘 210mg(하루 기준치의 30%)과 비타민D 3μg(30%)을 담아 뼈 건강을 챙겨요." },
+  protein: { name: "배로 맛있는 약콩100 고단백", tag: "식물성 단백질 · 국산 배로 낸 은은한 단맛", need: "protein",
+             nut: [["단백질", "9g"], ["칼슘", "120mg"], ["식이섬유", "2.5g"], ["열량", "80kcal"]],
+             fact: "1팩 단백질 9g으로 5종 중 단백질이 가장 많아요. 설탕 대신 국산 배로 단맛을 냈어요." },
+  green:   { name: "The 건강한 약콩100 슈퍼그린", tag: "유기농 과일·채소 18종을 더한 약콩두유", need: "veg",
+             nut: [["과일·채소", "18종"], ["식이섬유", "4g"], ["칼슘", "150mg"], ["당류", "1g 미만"]],
+             fact: "브로콜리·케일·블루베리 등 유기농 과일·채소 18종과 식이섬유 4g(하루 기준치의 16%)을 담았어요." },
+  origin:  { name: "The 건강한 약콩100", tag: "약콩액 99.3% · 8가지 비타민과 미네랄 함유", need: "balance",
+             nut: [["칼슘", "230mg"], ["마그네슘", "32mg"], ["아연", "1.0mg"], ["열량", "75kcal"]],
+             fact: "약콩액 99.3%에 칼슘·마그네슘·아연·셀레늄과 비타민 B군 등 8가지 비타민·미네랄을 담았어요." },
+};
+const ORDER = ["light", "calcium", "protein", "green", "origin"];
+const NEEDS = { gut: "장 건강", calcium: "칼슘 (뼈)", protein: "단백질 (근력)", veg: "채소·과일", balance: "영양 균형" };
+const NEED_TO_PRODUCT = { gut: "light", calcium: "calcium", protein: "protein", veg: "green", balance: "origin" };
+
+const QUESTIONS = [
+  { id: "age", q: "<em>연령대</em>를 골라주세요", opts: [
+    { v: "kid", ic: "🧒", t: "어린이·청소년", s: "19세 이하" },
+    { v: "young", ic: "🧑", t: "20~30대", s: "" },
+    { v: "middle", ic: "🧑‍💼", t: "40~50대", s: "" },
+    { v: "senior", ic: "🧓", t: "60대 이상", s: "" } ]},
+  { id: "goal", q: "요즘 가장 <em>신경 쓰는 것</em>은요?", opts: [
+    { v: "gut", ic: "🌿", t: "장 건강", s: "속이 편안했으면 좋겠어요" },
+    { v: "calcium", ic: "🦴", t: "뼈 건강", s: "관절·뼈가 신경 쓰여요" },
+    { v: "protein", ic: "💪", t: "근력·체력", s: "운동하거나 힘이 부족해요" },
+    { v: "veg", ic: "🥦", t: "채소·과일", s: "채소·과일이 부족해요" },
+    { v: "balance", ic: "🍱", t: "영양 균형", s: "영양을 든든히 채우고 싶어요" } ]},
+  { id: "move", q: "평소에 얼마나 <em>움직이세요</em>?", opts: [
+    { v: "active", ic: "🏃", t: "운동을 꾸준히 해요", s: "주 2~3회 이상" },
+    { v: "some", ic: "🚶", t: "가끔 걸어요", s: "" },
+    { v: "sit", ic: "🪑", t: "주로 앉아 있어요", s: "" } ]},
+  { id: "gut", q: "요즘 <em>속은 편안하세요</em>?", opts: [
+    { v: "often", ic: "😣", t: "자주 더부룩해요", s: "화장실도 불규칙한 편" },
+    { v: "sometimes", ic: "🙂", t: "가끔 그래요", s: "" },
+    { v: "rarely", ic: "😊", t: "늘 편안해요", s: "" } ]},
+  { id: "breakfast", q: "<em>아침 식사</em>는 어떻게 하세요?", opts: [
+    { v: "yes", ic: "🍚", t: "거의 매일 먹어요", s: "" },
+    { v: "no", ic: "⏰", t: "자주 걸러요", s: "" } ]},
+  { id: "veg", q: "<em>채소·과일</em>은 충분히 드세요?", opts: [
+    { v: "yes", ic: "🥗", t: "충분히 먹어요", s: "" },
+    { v: "no", ic: "🙅", t: "부족한 편이에요", s: "" } ]},
+];
+const BEAN = {
+  light:   { ko: "가뿐콩", en: "LIGHT BEAN", line: "속이 편해야 하루가 가뿐! 장 건강 챙기는 콩", c: "#BFD7F5", todo: ["물 자주 마시고 채소·발효식품 곁들이기", "1시간에 한 번, 일어나서 가볍게 걷기"] },
+  calcium: { ko: "튼튼콩", en: "STRONG BEAN", line: "오래오래 걷고 싶은, 뼈대 있는 콩", c: "#F9C6DD", todo: ["햇볕 아래 10분 산책하기", "두부·멸치·우유 같은 칼슘 식품 챙기기"] },
+  protein: { ko: "불끈콩", en: "POWER BEAN", line: "움직이는 게 즐거운, 힘이 넘치는 콩", c: "#FFD2A6", todo: ["운동 후 단백질 한 잔으로 충전하기", "끼니마다 단백질 반찬 하나 더하기"] },
+  green:   { ko: "골고루콩", en: "COLORFUL BEAN", line: "알록달록 채소·과일로 생기를 채우는 콩", c: "#BFE6CB", todo: ["하루 한 끼는 채소·과일 한 줌 더하기", "한 접시에 여러 색 채소 담기"] },
+  origin:  { ko: "영양만점콩", en: "ALL-IN-ONE BEAN", line: "콩 듬뿍, 비타민·미네랄까지 든든하게 채우는 콩", c: "#EADFC6", todo: ["아침 한 끼는 꼭 챙기기", "지친 날엔 든든한 한 끼로 충전하기"] },
+};
+
+function analyse(a) {
+  const n = { gut: 1, calcium: 1, protein: 1, veg: 1, balance: 1.5 };
+  const why = [];
+  n[a.goal] += 4;
+  why.push({ need: a.goal, text: `<b>‘${QUESTIONS[1].opts.find(o => o.v === a.goal).t}’</b>을 가장 신경 쓴다고 하셨어요` });
+  if (a.age === "kid") { n.calcium += 1.5; n.protein += 1; why.push({ need: "calcium", text: `<b>성장기</b>에는 뼈를 만드는 칼슘과 단백질이 많이 필요해요` }); }
+  if (a.age === "young") { n.protein += 1; why.push({ need: "protein", text: `<b>20~30대</b>는 활동량이 많아 단백질 필요도를 높였어요` }); }
+  if (a.age === "middle") { n.balance += 1.5; why.push({ need: "balance", text: `<b>40~50대</b>는 바쁜 일상에 영양을 고루 채우는 게 중요해요` }); }
+  if (a.age === "senior") { n.calcium += 2.5; n.protein += 1.5; why.push({ need: "calcium", text: `<b>60대 이상</b>은 뼈와 근육이 줄기 쉬워 칼슘·단백질 필요도를 높였어요` }); }
+  if (a.move === "active") { n.protein += 1; why.push({ need: "protein", text: `<b>운동을 꾸준히</b> 하셔서 근육 회복을 돕는 단백질 필요도를 높였어요` }); }
+  if (a.move === "sit") { n.gut += 1.5; why.push({ need: "gut", text: `<b>주로 앉아 계시면</b> 속이 더부룩해지기 쉬워 장 건강 쪽을 높였어요` }); }
+  if (a.gut === "often") { n.gut += 2.5; why.push({ need: "gut", text: `<b>속이 자주 더부룩하다</b>고 하셔서 프리·포스트바이오틱스 두유를 우선했어요` }); }
+  if (a.gut === "sometimes") { n.gut += 1; }
+  if (a.gut === "rarely") { n.balance += 0.5; }
+  if (a.breakfast === "no") { n.balance += 1.5; n.protein += 0.5; why.push({ need: "balance", text: `<b>아침을 자주 거르면</b> 하루 영양이 부족하기 쉬워 균형 영양을 높였어요` }); }
+  if (a.veg === "no") { n.veg += 4.5; why.push({ need: "veg", text: `<b>채소·과일이 부족</b>하다고 하셔서 채소·식이섬유 필요도를 높였어요` }); }
+  const max = Math.max(...Object.values(n));
+  let topNeed = a.goal;
+  for (const k of [a.goal, ...Object.keys(n)]) if (n[k] > n[topNeed]) topNeed = k;
+  const ranking = ORDER.map(p => ({ p, pct: Math.round(58 + 40 * (n[PRODUCTS[p].need] / max)) }))
+    .sort((x, y) => y.pct - x.pct || (x.p === NEED_TO_PRODUCT[topNeed] ? -1 : 1));
+  const best = NEED_TO_PRODUCT[topNeed];
+  const bestPct = Math.min(98, ranking.find(r => r.p === best).pct);
+  ranking.forEach(r => { if (r.p !== best && r.pct >= bestPct) r.pct = bestPct - 3; });
+  ranking.sort((x, y) => y.pct - x.pct);
+  const reasons = why.filter(w => w.need === topNeed).concat(why.filter(w => w.need !== topNeed)).slice(0, 3);
+  return { needs: n, max, topNeed, best, bestPct, ranking, reasons };
+}
+
+const screen = document.getElementById("screen");
+const stepsEl = document.getElementById("steps");
+let answers = {}, nickname = "";
+
+function setSteps(n) { stepsEl.innerHTML = QUESTIONS.map((_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join(""); }
+function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function photo(p) { return `<img class="photo" src="img/${p}.jpg" alt="${PRODUCTS[p].name}">`; }
+function toTop() { window.scrollTo(0, 0); }
+
+function showStart() {
+  answers = {}; setSteps(0); toTop();
+  screen.innerHTML = `
+    <span class="eyebrow">STEP 2 · 맞춤 두유 추천</span>
+    <h1>나에게 맞는 두유,<br><em>질문 6개로 찾기</em></h1>
+    <p class="lead">답하면 밥스누 약콩두유 5종 중 나에게 맞는 두유를 추천해 드려요. 추천받은 두유는 부스에서 선물로 드려요.</p>
+    <div class="start">
+      <input class="field" id="nick" type="text" maxlength="8" placeholder="이름이나 별명" autocomplete="off" value="${esc(nickname)}">
+      <button class="btn" id="go" type="button">체험 시작</button>
+      <p class="note">입력한 이름(별명)은 체험 기록 집계에만 쓰이며, 행사 후 삭제됩니다.</p>
+    </div>
+    <div class="allergy" role="note"><span aria-hidden="true">⚠️</span><span><b>알레르기 안내</b> 5종 모두 <b>대두(콩)</b>로 만들었어요. 대두 알레르기가 있으시면 운영 인력에게 알려주세요.</span></div>
+    <div class="lineup" aria-hidden="true">${ORDER.map(p => `<div class="mini">${photo(p)}<span>${NEEDS[PRODUCTS[p].need]}</span></div>`).join("")}</div>
+    <div class="about"><b>과천 푸드테크 연구지원센터</b>는 개인맞춤형 식품을 만드는 기업에 데이터 · AI · 실증을 지원해요. 지금 하실 체험도 그 예예요.</div>`;
+  document.getElementById("go").onclick = () => {
+    const f = document.getElementById("nick");
+    nickname = f.value.trim();
+    if (!nickname) { f.placeholder = "이름이나 별명을 먼저 적어 주세요"; f.style.borderColor = "#f59e0b"; f.focus(); return; }
+    f.blur(); showQ(0);
+  };
+}
+
+function showQ(i) {
+  setSteps(i); toTop();
+  const Q = QUESTIONS[i];
+  screen.innerHTML = `
+    <span class="eyebrow">질문 ${i + 1} / ${QUESTIONS.length}</span>
+    <h1>${Q.q}</h1>
+    <div class="opts">${Q.opts.map(o => `
+      <button class="opt" type="button" data-v="${o.v}"><span class="ic" aria-hidden="true">${o.ic}</span>
+      <span class="tx"><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</span></button>`).join("")}</div>
+    <button class="back" type="button" id="back">← ${i === 0 ? "처음으로" : "이전 질문"}</button>`;
+  screen.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    answers[Q.id] = b.dataset.v;
+    i + 1 < QUESTIONS.length ? showQ(i + 1) : runAnalysis();
+  });
+  document.getElementById("back").onclick = () => (i === 0 ? showStart() : showQ(i - 1));
+}
+
+function runAnalysis() {
+  setSteps(QUESTIONS.length); toTop();
+  const items = ["연령대별 필요 영양 반영", "건강 목표 반영", "활동량 · 속 편안함 반영", "아침 식사 · 채소 섭취 반영", "나의 콩 유형 매칭"];
+  const C = 2 * Math.PI * 54;
+  screen.innerHTML = `
+    <span class="eyebrow">분석 중</span>
+    <h1 style="font-size:24px">${esc(nickname)}님의 답변을 분석하고 있어요</h1>
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" fill="none" stroke="var(--panel-hi)" stroke-width="10"/>
+      <circle id="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/>
+    </svg><div class="pct" id="pct">0%</div></div>
+    <ul class="checks" id="checks">${items.map(t => `<li><span class="tick">✓</span>${t}</li>`).join("")}</ul>`;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const total = reduce ? 400 : 2200, t0 = performance.now();
+  const lis = [...document.querySelectorAll("#checks li")];
+  const arc = document.getElementById("arc"), pct = document.getElementById("pct");
+  (function tick(now) {
+    const k = Math.min(1, (now - t0) / total);
+    arc.setAttribute("stroke-dashoffset", C * (1 - k));
+    pct.textContent = Math.round(k * 100) + "%";
+    lis.forEach((li, j) => li.classList.toggle("done", k >= (j + 1) / lis.length - 0.02));
+    k < 1 ? requestAnimationFrame(tick) : setTimeout(showReport, 250);
+  })(t0);
+}
+
+function showReport() {
+  const r = analyse(answers), P = PRODUCTS[r.best], B = BEAN[r.best];
+  toTop();
+  screen.innerHTML = `
+    <span class="eyebrow">맞춤 분석 결과</span>
+    <div class="bean">
+      <div class="face" aria-hidden="true" style="background:${B.c}">
+        <i style="left:20px;top:20px;width:6px;height:6px;border-radius:50%;background:#1B2554"></i><i style="right:20px;top:20px;width:6px;height:6px;border-radius:50%;background:#1B2554"></i>
+        <i style="left:26px;top:30px;width:12px;height:6px;border-bottom:2.5px solid #1B2554;border-radius:0 0 12px 12px"></i>
+        <i style="left:10px;top:28px;width:9px;height:5px;border-radius:50%;background:#FF8FA3;opacity:.7"></i><i style="right:10px;top:28px;width:9px;height:5px;border-radius:50%;background:#FF8FA3;opacity:.7"></i></div>
+      <div><div class="en">${B.en}</div>
+        <div class="ko">${esc(nickname)}님은 <span style="color:${B.c}">${B.ko}</span>!</div>
+        <div class="line">${B.line}</div></div>
+    </div>
+    <div class="handoff"><span aria-hidden="true">🎁</span><span>이 화면을 운영 인력에게 보여주시면 ${B.ko} 카드와 추천 두유를 드려요</span></div>
+    <div class="hero">
+      ${photo(r.best)}
+      <div class="match"><b id="mp">0%</b><span>매칭률</span></div>
+      <div class="pname">${P.name}</div>
+      <div class="ptag">${P.tag}</div>
+      <div class="nut">${P.nut.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
+      <div class="src">1팩(190ml) 기준 · 밥스누 제품 영양정보</div>
+    </div>
+    <div class="card"><h3>추천 근거</h3>
+      <ul class="why">${r.reasons.map((w, i) => `<li><i>${i + 1}</i><span>${w.text}</span></li>`).join("")}
+        <li><i>${r.reasons.length + 1}</i><span>${P.fact}</span></li></ul></div>
+    <div class="card"><h3>5종 매칭률</h3>
+      <div class="rank">${r.ranking.map(x => `<span class="${x.p === r.best ? "top" : ""}">${PRODUCTS[x.p].name} ${x.p === r.best ? r.bestPct : x.pct}%</span>`).join("")}</div></div>
+    <div class="card"><h3>오늘부터 이렇게</h3><div class="todo">${B.todo.map(t => "✔ " + t).join("<br>")}</div></div>
+    <div class="about">방금처럼 <b>나에게 맞춰 고른 식품</b>이 개인맞춤형 식품이에요. 과천 푸드테크 연구지원센터는 기업이 이런 제품을 만들 수 있도록 <b>데이터 · AI 설계 · 실증</b>을 지원합니다.</div>
+    <button class="btn ghost" id="again" type="button">처음으로</button>`;
+  const mp = document.getElementById("mp"), t0 = performance.now();
+  (function count(now) { const k = Math.min(1, (now - t0) / 900); mp.textContent = Math.round(r.bestPct * k) + "%"; if (k < 1) requestAnimationFrame(count); })(t0);
+  document.getElementById("again").onclick = () => { nickname = ""; showStart(); };
+  record(r.best);
+}
+
+function label(qid, v) { const Q = QUESTIONS.find(q => q.id === qid); const o = Q && Q.opts.find(x => x.v === v); return o ? o.t : (v || ""); }
+function record(key) {
+  const d = new Date();
+  const row = { at: d.toISOString(), day: `${d.getMonth() + 1}/${d.getDate()}`, name: nickname,
+    age: label("age", answers.age), goal: label("goal", answers.goal), move: label("move", answers.move), gut: label("gut", answers.gut),
+    breakfast: label("breakfast", answers.breakfast), veg: label("veg", answers.veg), bean: BEAN[key].ko, product: PRODUCTS[key].name };
+  if (!SHEET_URL) return;
+  fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) }).catch(() => {});
+}
+
+showStart();
+</script>
+</body>
+</html>
