@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>맞춤 두유 추천 · BOBSNU × 과천 푸드테크 연구지원센터</title>
-<meta property="og:title" content="나에게 맞는 두유 찾기">
-<meta property="og:description" content="질문 6개로 밥스누 약콩두유 5종 중 나에게 맞는 두유를 추천해 드려요.">
+<title>맞춤 약콩유 추천 · BOBSNU × 과천 푸드테크 연구지원센터</title>
+<meta property="og:title" content="나에게 맞는 약콩유 찾기">
+<meta property="og:description" content="질문 6개로 밥스누 약콩유 5종 중 나에게 맞는 약콩유를 추천해 드려요.">
 <meta name="theme-color" content="#161e4a">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -107,7 +107,7 @@ footer .note { text-align: center; }
 <div class="app">
   <header>
     <img src="img/logo.png" alt="">
-    <div class="brand"><b>BOBSNU × 과천 푸드테크 연구지원센터</b><span>STEP 2 · 맞춤 두유 추천</span></div>
+    <div class="brand"><b>BOBSNU × 과천 푸드테크 연구지원센터</b><span>STEP 2 · 맞춤 약콩유 추천</span></div>
     <div class="steps" id="steps" aria-hidden="true"></div>
   </header>
   <main id="screen" aria-live="polite"></main>
@@ -120,7 +120,7 @@ footer .note { text-align: center; }
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbwIb0TdYmgKPsvDSsVMNOj6-dOCRsVWxELIxKdvcawn6zwx8bDFbJqTvwQp6rDtSjsAXg/exec";
 
 const PRODUCTS = {
-  light:   { name: "포스트바이오틱스 약콩100", tag: "프리바이오틱스 · 포스트바이오틱스를 더한 약콩두유", need: "gut",
+  light:   { name: "포스트바이오틱스 약콩100", tag: "프리바이오틱스 · 포스트바이오틱스를 더한 약콩유", need: "gut",
              nut: [["프락토올리고당", "4.5%"], ["약콩유산균발효물", "함유"], ["식이섬유", "2g"], ["열량", "90kcal"]],
              fact: "약콩 원액에 프락토올리고당(프리바이오틱스)과 약콩유산균발효물(포스트바이오틱스)을 더했어요." },
   calcium: { name: "고칼슘 칼마디 약콩100", tag: "칼슘 · 마그네슘 · 비타민D 배합", need: "calcium",
@@ -129,7 +129,7 @@ const PRODUCTS = {
   protein: { name: "배로 맛있는 약콩100 고단백", tag: "식물성 단백질 · 국산 배로 낸 은은한 단맛", need: "protein",
              nut: [["단백질", "9g"], ["칼슘", "120mg"], ["식이섬유", "2.5g"], ["열량", "80kcal"]],
              fact: "1팩 단백질 9g으로 5종 중 단백질이 가장 많아요. 설탕 대신 국산 배로 단맛을 냈어요." },
-  green:   { name: "The 건강한 약콩100 슈퍼그린", tag: "유기농 과일·채소 18종을 더한 약콩두유", need: "veg",
+  green:   { name: "The 건강한 약콩100 슈퍼그린", tag: "유기농 과일·채소 18종을 더한 약콩유", need: "veg",
              nut: [["과일·채소", "18종"], ["식이섬유", "4g"], ["칼슘", "150mg"], ["당류", "1g 미만"]],
              fact: "브로콜리·케일·블루베리 등 유기농 과일·채소 18종과 식이섬유 4g(하루 기준치의 16%)을 담았어요." },
   origin:  { name: "The 건강한 약콩100", tag: "약콩액 99.3% · 8가지 비타민과 미네랄 함유", need: "balance",
@@ -186,7 +186,7 @@ function analyse(a) {
   if (a.age === "senior") { n.calcium += 2.5; n.protein += 1.5; why.push({ need: "calcium", text: `<b>60대 이상</b>은 뼈와 근육이 줄기 쉬워 칼슘·단백질 필요도를 높였어요` }); }
   if (a.move === "active") { n.protein += 1; why.push({ need: "protein", text: `<b>운동을 꾸준히</b> 하셔서 근육 회복을 돕는 단백질 필요도를 높였어요` }); }
   if (a.move === "sit") { n.gut += 1.5; why.push({ need: "gut", text: `<b>주로 앉아 계시면</b> 속이 더부룩해지기 쉬워 장 건강 쪽을 높였어요` }); }
-  if (a.gut === "often") { n.gut += 2.5; why.push({ need: "gut", text: `<b>속이 자주 더부룩하다</b>고 하셔서 프리·포스트바이오틱스 두유를 우선했어요` }); }
+  if (a.gut === "often") { n.gut += 2.5; why.push({ need: "gut", text: `<b>속이 자주 더부룩하다</b>고 하셔서 프리·포스트바이오틱스 약콩유를 우선했어요` }); }
   if (a.gut === "sometimes") { n.gut += 1; }
   if (a.gut === "rarely") { n.balance += 0.5; }
   if (a.breakfast === "no") { n.balance += 1.5; n.protein += 0.5; why.push({ need: "balance", text: `<b>아침을 자주 거르면</b> 하루 영양이 부족하기 쉬워 균형 영양을 높였어요` }); }
@@ -216,9 +216,9 @@ function toTop() { window.scrollTo(0, 0); }
 function showStart() {
   answers = {}; setSteps(0); toTop();
   screen.innerHTML = `
-    <span class="eyebrow">STEP 2 · 맞춤 두유 추천</span>
-    <h1>나에게 맞는 두유,<br><em>질문 6개로 찾기</em></h1>
-    <p class="lead">답하면 밥스누 약콩두유 5종 중 나에게 맞는 두유를 추천해 드려요. 추천받은 두유는 부스에서 선물로 드려요.</p>
+    <span class="eyebrow">STEP 2 · 맞춤 약콩유 추천</span>
+    <h1>나에게 맞는 약콩유,<br><em>질문 6개로 찾기</em></h1>
+    <p class="lead">답하면 밥스누 약콩유 5종 중 나에게 맞는 약콩유를 추천해 드려요. 추천받은 약콩유는 부스에서 선물로 드려요.</p>
     <div class="start">
       <input class="field" id="nick" type="text" maxlength="8" placeholder="이름이나 별명" autocomplete="off" value="${esc(nickname)}">
       <button class="btn" id="go" type="button">체험 시작</button>
@@ -291,7 +291,7 @@ function showReport() {
         <div class="ko">${esc(nickname)}님은 <span style="color:${B.c}">${B.ko}</span>!</div>
         <div class="line">${B.line}</div></div>
     </div>
-    <div class="handoff"><span aria-hidden="true">🎁</span><span>이 화면을 운영 인력에게 보여주시면 ${B.ko} 카드와 추천 두유를 드려요</span></div>
+    <div class="handoff"><span aria-hidden="true">🎁</span><span>이 화면을 운영 인력에게 보여주시면 ${B.ko} 카드와 추천 약콩유를 드려요</span></div>
     <div class="hero">
       ${photo(r.best)}
       <div class="match"><b id="mp">0%</b><span>매칭률</span></div>
