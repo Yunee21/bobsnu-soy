@@ -21,14 +21,14 @@ html, body { margin: 0; min-height: 100%; }
 body {
   color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5;
   background: radial-gradient(90% 50% at 85% -10%, rgba(95,201,243,.18), transparent 60%), linear-gradient(180deg, var(--bg), var(--bg2)) fixed, var(--bg);
-  -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; word-break: keep-all; overflow-wrap: anywhere; display: flex; flex-direction: column; min-height: 100dvh;
 }
 .app { flex: 1 0 auto; width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;
   padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 18px max(16px, env(safe-area-inset-left)); }
 header { display: flex; align-items: center; gap: 10px; }
 header img { width: 34px; height: 34px; flex: none; }
 .brand { display: flex; flex-direction: column; min-width: 0; }
-.brand b { font-size: 13px; letter-spacing: -.03em; white-space: nowrap; }
+.brand b { font-size: 13px; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand span { font-size: 12px; color: var(--accent); }
 .steps { display: flex; gap: 3px; margin-left: auto; }
 .steps i { width: 7px; height: 5px; border-radius: 3px; background: var(--panel-hi); display: block; }
@@ -77,7 +77,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .todo { font-size: 14px; }
 .todo b { color: var(--accent); }
 .hero { background: linear-gradient(180deg, var(--panel-hi), var(--panel)); border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.hero .photo { width: 58%; max-width: 220px; }
+.hero .photo { width: 46%; max-width: 180px; }
 .match b { font-size: 38px; line-height: 1; color: var(--hot); display: block; }
 .match span { font-size: 12px; color: var(--sub); }
 .pname { font-size: 22px; font-weight: 800; line-height: 1.25; }
@@ -100,6 +100,19 @@ h1 em { font-style: normal; color: var(--accent); }
 .snu { flex: none; background: #fff; border-top: 3px solid var(--accent); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: center; }
 .snu img { width: min(320px, 90%); height: auto; display: block; }
 footer .note { text-align: center; }
+button, input { touch-action: manipulation; }
+@media (max-width: 360px) {
+  .app { gap: 14px; }
+  .opt { min-height: 60px; padding: 12px 14px; }
+  .opt .tx b { font-size: 17px; }
+  .btn { font-size: 19px; padding: 14px 20px; }
+  .lineup { gap: 4px; }
+  .mini span { font-size: 10.5px; }
+}
+@media (max-height: 640px) {
+  .opt { min-height: 56px; padding: 10px 14px; }
+  .ring { width: 150px; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -216,13 +229,13 @@ function photo(p) { return `<img class="photo" src="img/${p}.jpg" alt="${PRODUCT
 function toTop() { window.scrollTo(0, 0); }
 
 function showStart() {
-  answers = {}; setSteps(0); toTop();
+  answers = {}; stepsEl.innerHTML = ""; toTop();
   screen.innerHTML = `
     <span class="eyebrow">STEP 2 · 맞춤 약콩유 추천</span>
     <h1>나에게 맞는 약콩유,<br><em>질문 6개로 찾기</em></h1>
     <p class="lead">답하면 밥스누 약콩유 5종 중 나에게 맞는 약콩유를 추천해 드려요. 추천받은 약콩유는 부스에서 선물로 드려요.</p>
     <div class="start">
-      <input class="field" id="nick" type="text" maxlength="8" placeholder="이름이나 별명" autocomplete="off" value="${esc(nickname)}">
+      <input class="field" id="nick" type="text" maxlength="8" placeholder="이름이나 별명" autocomplete="off" enterkeyhint="go" value="${esc(nickname)}">
       <button class="btn" id="go" type="button">체험 시작</button>
       <p class="note">입력한 이름(별명)은 체험 기록 집계에만 쓰이며, 행사 후 삭제됩니다.</p>
     </div>
@@ -232,9 +245,10 @@ function showStart() {
   document.getElementById("go").onclick = () => {
     const f = document.getElementById("nick");
     nickname = f.value.trim();
-    if (!nickname) { f.placeholder = "이름이나 별명을 먼저 적어 주세요"; f.style.borderColor = "#f59e0b"; f.focus(); return; }
+    if (!nickname) { f.placeholder = "이름을 먼저 적어 주세요"; f.style.borderColor = "#f59e0b"; f.focus(); return; }
     f.blur(); showQ(0);
   };
+  document.getElementById("nick").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); document.getElementById("go").click(); } };
 }
 
 function showQ(i) {
