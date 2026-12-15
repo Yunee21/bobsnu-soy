@@ -142,7 +142,6 @@ const NEED_TO_PRODUCT = { gut: "light", calcium: "calcium", protein: "protein", 
 
 const QUESTIONS = [
   { id: "age", q: "<em>연령대</em>를 골라주세요", opts: [
-    { v: "kid", ic: "🧒", t: "어린이·청소년", s: "19세 이하" },
     { v: "young", ic: "🧑", t: "20~30대", s: "" },
     { v: "middle", ic: "🧑‍💼", t: "40~50대", s: "" },
     { v: "senior", ic: "🧓", t: "60대 이상", s: "" } ]},
@@ -180,7 +179,6 @@ function analyse(a) {
   const why = [];
   n[a.goal] += 4;
   why.push({ need: a.goal, text: `<b>‘${QUESTIONS[1].opts.find(o => o.v === a.goal).t}’</b>을 가장 신경 쓴다고 하셨어요` });
-  if (a.age === "kid") { n.calcium += 1.5; n.protein += 1; why.push({ need: "calcium", text: `<b>성장기</b>에는 뼈를 만드는 칼슘과 단백질이 많이 필요해요` }); }
   if (a.age === "young") { n.protein += 1; why.push({ need: "protein", text: `<b>20~30대</b>는 활동량이 많아 단백질 필요도를 높였어요` }); }
   if (a.age === "middle") { n.balance += 1.5; why.push({ need: "balance", text: `<b>40~50대</b>는 바쁜 일상에 영양을 고루 채우는 게 중요해요` }); }
   if (a.age === "senior") { n.calcium += 2.5; n.protein += 1.5; why.push({ need: "calcium", text: `<b>60대 이상</b>은 뼈와 근육이 줄기 쉬워 칼슘·단백질 필요도를 높였어요` }); }
