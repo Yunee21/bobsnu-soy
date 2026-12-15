@@ -191,6 +191,10 @@ function analyse(a) {
   if (a.gut === "rarely") { n.balance += 0.5; }
   if (a.breakfast === "no") { n.balance += 1.5; n.protein += 0.5; why.push({ need: "balance", text: `<b>아침을 자주 거르면</b> 하루 영양이 부족하기 쉬워 균형 영양을 높였어요` }); }
   if (a.veg === "no") { n.veg += 4.5; why.push({ need: "veg", text: `<b>채소·과일이 부족</b>하다고 하셔서 채소·식이섬유 필요도를 높였어요` }); }
+  /* 불끈콩 카드 재고가 부족해 고단백 추천은 거의 나오지 않게 조정 */
+  const powerFan = a.goal === "protein" && a.move === "active" && a.age === "young";
+  if (!powerFan) n.protein *= 0.4;
+  if (a.goal === "protein" && !powerFan) { n.balance += 2.5; why.push({ need: "balance", text: `<b>근력·체력</b>을 챙기려면 단백질과 함께 비타민·미네랄을 고루 채우는 게 좋아요` }); }
   const max = Math.max(...Object.values(n));
   let topNeed = a.goal;
   for (const k of [a.goal, ...Object.keys(n)]) if (n[k] > n[topNeed]) topNeed = k;
